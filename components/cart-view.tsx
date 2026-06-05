@@ -27,9 +27,9 @@ export function CartView({ currency, shippingFee, freeShippingFrom }: { currency
   if (!lines.length) {
     return (
       <div className="container py-16">
-        <div className="rounded-md border border-dashed border-black/20 bg-white p-12 text-center">
+        <div className="plan-panel p-12 text-center">
           <h1 className="font-display text-4xl font-semibold">Votre panier est vide</h1>
-          <p className="mt-3 text-taupe">Ajoutez quelques pieces avant de passer commande.</p>
+          <p className="mt-3 text-taupe">Ajoutez une trouvaille avant qu'elle ne quitte le rayon.</p>
           <Link href="/products" className="btn-primary mt-6">Voir le catalogue</Link>
         </div>
       </div>
@@ -43,8 +43,8 @@ export function CartView({ currency, shippingFee, freeShippingFrom }: { currency
         <h1 className="mt-2 font-display text-5xl font-semibold">Votre selection</h1>
         <div className="mt-8 grid gap-4">
           {lines.map((line) => (
-            <div key={`${line.productId}-${line.size}-${line.color}`} className="grid gap-4 rounded-md bg-white p-4 shadow-soft sm:grid-cols-[120px_1fr_auto]">
-              <div className="relative aspect-square overflow-hidden rounded-md bg-mist">
+            <div key={`${line.productId}-${line.size}-${line.color}`} className="plan-panel grid gap-4 p-4 sm:grid-cols-[120px_1fr_auto]">
+              <div className="relative aspect-square overflow-hidden bg-mist">
                 {line.image && <Image src={line.image} alt={line.name} fill className="object-cover" />}
               </div>
               <div>
@@ -70,17 +70,17 @@ export function CartView({ currency, shippingFee, freeShippingFrom }: { currency
           ))}
         </div>
       </div>
-      <aside className="h-fit rounded-md bg-ink p-6 text-white">
+      <aside className="h-fit bg-ink p-6 text-paper shadow-line">
         <h2 className="font-display text-3xl font-semibold">Total</h2>
         <div className="mt-6 grid gap-3 text-sm">
-          <div className="flex justify-between"><span className="text-white/70">Sous-total</span><strong>{money(subtotal, currency)}</strong></div>
-          <div className="flex justify-between"><span className="text-white/70">Livraison</span><strong>{shipping === 0 ? "Offerte" : money(shipping, currency)}</strong></div>
-          {freeShippingFrom && subtotal < freeShippingFrom && <p className="rounded-md bg-white/10 p-3 text-white/75">Livraison gratuite a partir de {money(freeShippingFrom, currency)}.</p>}
-          <div className="border-t border-white/15 pt-3 text-lg">
+          <div className="flex justify-between"><span className="text-paper/70">Sous-total</span><strong>{money(subtotal, currency)}</strong></div>
+          <div className="flex justify-between"><span className="text-paper/70">Livraison</span><strong>{shipping === 0 ? "Offerte" : money(shipping, currency)}</strong></div>
+          {freeShippingFrom && subtotal < freeShippingFrom && <p className="bg-paper/10 p-3 text-paper/75">Livraison gratuite a partir de {money(freeShippingFrom, currency)}.</p>}
+          <div className="border-t border-paper/15 pt-3 text-lg">
             <div className="flex justify-between"><span>Total</span><strong>{money(total, currency)}</strong></div>
           </div>
         </div>
-        <Link href="/checkout" className="btn-primary mt-6 w-full !bg-sand !text-ink hover:!bg-white">Commander</Link>
+        <Link href="/checkout" className="btn-primary mt-6 w-full !bg-chartreuse !text-ink hover:!bg-paper">Commander</Link>
       </aside>
     </div>
   );

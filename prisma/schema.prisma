@@ -193,7 +193,7 @@ model StoreSettings {
   onlinePaymentEnabled Boolean  @default(false)
   promotionsEnabled    Boolean  @default(true)
   heroTitle            String   @default("Ash District")
-  heroSubtitle         String   @default("Mode urbaine, pieces premium et essentiels faciles a porter.")
+  heroSubtitle         String   @default("Pieces reutilisees, archives streetwear et trouvailles soigneusement inspectees.")
   heroImageUrl         String?
   updatedAt            DateTime @updatedAt
 }

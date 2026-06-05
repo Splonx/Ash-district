@@ -5,18 +5,24 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        ink: "#111111",
-        coal: "#191817",
-        mist: "#F5F3EF",
-        sand: "#D5B56E",
-        taupe: "#8C8172"
+        ink: "#121614",
+        coal: "#1F2926",
+        mist: "#E7EFEA",
+        sand: "#B85B3E",
+        taupe: "#53625D",
+        paper: "#F7F4EA",
+        oxide: "#B85B3E",
+        verdigris: "#2F7D68",
+        cobalt: "#2857A4",
+        chartreuse: "#D4E157"
       },
       fontFamily: {
-        sans: ["var(--font-inter)", "ui-sans-serif", "system-ui"],
-        display: ["var(--font-playfair)", "Georgia", "serif"]
+        sans: ["var(--font-sans)", "ui-sans-serif", "system-ui"],
+        display: ["var(--font-display)", "Georgia", "serif"]
       },
       boxShadow: {
-        soft: "0 20px 50px rgba(17, 17, 17, 0.08)"
+        soft: "0 18px 44px rgba(18, 22, 20, 0.10)",
+        line: "6px 6px 0 rgba(18, 22, 20, 0.12)"
       }
     }
   },

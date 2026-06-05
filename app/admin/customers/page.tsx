@@ -11,7 +11,7 @@ export default async function AdminCustomersPage() {
 
   return (
     <AdminShell title="Gestion clients">
-      <div className="rounded-md bg-white p-5 shadow-soft">
+      <div className="plan-panel p-5">
         <h2 className="font-display text-3xl font-semibold">Clients</h2>
         <div className="mt-5 overflow-x-auto">
           <table className="w-full min-w-[720px] text-left text-sm">

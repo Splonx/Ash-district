@@ -14,114 +14,114 @@ export const sampleStore: StoreView = {
   onlinePaymentEnabled: false,
   promotionsEnabled: true,
   heroTitle: "Ash District",
-  heroSubtitle: "Mode urbaine chic, pieces premium et prix accessibles pour s'habiller vite et bien.",
-  heroImageUrl: "https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=1600&q=80"
+  heroSubtitle: "Pieces reutilisees, archives streetwear et trouvailles soigneusement inspectees. Chaque vetement a deja une histoire, maintenant il attend la votre.",
+  heroImageUrl: "https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?auto=format&fit=crop&w=1600&q=80"
 };
 
 export const sampleCategories: CategoryView[] = [
-  { id: "cat-homme", name: "Homme", slug: "homme", active: true },
-  { id: "cat-femme", name: "Femme", slug: "femme", active: true },
-  { id: "cat-enfant", name: "Enfant", slug: "enfant", active: true },
-  { id: "cat-accessoires", name: "Accessoires", slug: "accessoires", active: true },
-  { id: "cat-promotions", name: "Promotions", slug: "promotions", active: true }
+  { id: "cat-archives", name: "Archives", slug: "archives", active: true },
+  { id: "cat-denim", name: "Denim reutilise", slug: "denim-reutilise", active: true },
+  { id: "cat-outerwear", name: "Vestes recuperees", slug: "vestes-recuperees", active: true },
+  { id: "cat-accessoires", name: "Accessoires trouves", slug: "accessoires-trouves", active: true },
+  { id: "cat-upcycle", name: "Upcycle", slug: "upcycle", active: true }
 ];
 
 export const sampleCollections: CollectionView[] = [
   {
-    id: "col-urban",
-    name: "Urban Essentials",
-    slug: "urban-essentials",
-    imageUrl: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1200&q=80"
+    id: "col-found",
+    name: "Found Objects",
+    slug: "found-objects",
+    imageUrl: "https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=1200&q=80"
   },
   {
-    id: "col-weekend",
-    name: "Weekend Chic",
-    slug: "weekend-chic",
-    imageUrl: "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1200&q=80"
+    id: "col-rebuilt",
+    name: "Rebuilt Denim",
+    slug: "rebuilt-denim",
+    imageUrl: "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=1200&q=80"
   },
   {
-    id: "col-tailoring",
-    name: "Soft Tailoring",
-    slug: "soft-tailoring",
-    imageUrl: "https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=1200&q=80"
+    id: "col-night",
+    name: "Night Market",
+    slug: "night-market",
+    imageUrl: "https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=1200&q=80"
   }
 ];
 
 const descriptions = {
-  short: "Coupe moderne, matiere agreable et details soignes.",
-  long: "Une piece facile a porter au quotidien, pensee pour composer un look urbain chic sans effort. Les finitions restent propres, les volumes sont actuels et la silhouette garde ce rendu premium attendu d'une boutique mode moderne."
+  short: "Piece reutilisee, controlee et selectionnee pour son caractere.",
+  long: "Vetement de seconde main inspecte, nettoye et photographie avec transparence. Les marques du temps font partie de la piece: elles donnent de la texture, evitent le gaspillage et rendent chaque exemplaire moins interchangeable."
 };
 
 export const sampleProducts: ProductCard[] = [
   {
     id: "prod-veste",
-    name: "Veste Oversize Noir",
-    slug: "veste-oversize-noir",
+    name: "Blouson Worker Repris",
+    slug: "blouson-worker-repris",
     shortDescription: descriptions.short,
     longDescription: descriptions.long,
     price: 549,
     compareAtPrice: 699,
-    category: sampleCategories[1],
+    category: sampleCategories[2],
     collection: sampleCollections[0],
     sizes: ["XS", "S", "M", "L", "XL"],
-    colors: ["Noir", "Beige"],
+    colors: ["Graphite", "Vert use"],
     active: true,
     featured: true,
     isNew: true,
     bestSeller: true,
     popularity: 94,
     images: [
-      { id: "img-1", url: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1200&q=80", alt: "Veste Oversize Noir", position: 0 },
-      { id: "img-2", url: "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1200&q=80", alt: "Veste portee", position: 1 }
+      { id: "img-1", url: "https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=1200&q=80", alt: "Blouson worker repris", position: 0 },
+      { id: "img-2", url: "https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=1200&q=80", alt: "Details blouson reutilise", position: 1 }
     ],
     variants: [
-      { id: "var-1", size: "S", color: "Noir", sku: "VESTE-S-NOIR", stock: 12 },
-      { id: "var-2", size: "M", color: "Noir", sku: "VESTE-M-NOIR", stock: 8 },
-      { id: "var-3", size: "L", color: "Beige", sku: "VESTE-L-BEIGE", stock: 4 }
+      { id: "var-1", size: "S", color: "Graphite", sku: "WORKER-S-GRAPHITE", stock: 1 },
+      { id: "var-2", size: "M", color: "Graphite", sku: "WORKER-M-GRAPHITE", stock: 1 },
+      { id: "var-3", size: "L", color: "Vert use", sku: "WORKER-L-VERT", stock: 1 }
     ]
   },
   {
     id: "prod-chemise",
-    name: "Chemise Creme Premium",
-    slug: "chemise-creme-premium",
+    name: "Chemise Popeline Archive",
+    slug: "chemise-popeline-archive",
     shortDescription: descriptions.short,
     longDescription: descriptions.long,
     price: 329,
     category: sampleCategories[0],
     collection: sampleCollections[2],
     sizes: ["S", "M", "L", "XL"],
-    colors: ["Creme", "Noir"],
+    colors: ["Blanc lave", "Bleu atelier"],
     active: true,
     featured: true,
     isNew: false,
     bestSeller: true,
     popularity: 86,
-    images: [{ id: "img-3", url: "https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=1200&q=80", alt: "Chemise Creme Premium", position: 0 }],
-    variants: [{ id: "var-4", size: "M", color: "Creme", sku: "CHEMISE-M-CREME", stock: 10 }]
+    images: [{ id: "img-3", url: "https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?auto=format&fit=crop&w=1200&q=80", alt: "Chemise popeline archive", position: 0 }],
+    variants: [{ id: "var-4", size: "M", color: "Blanc lave", sku: "CHEMISE-M-BLANC-LAVE", stock: 1 }]
   },
   {
     id: "prod-robe",
-    name: "Robe Midi Satin",
-    slug: "robe-midi-satin",
+    name: "Jean Droit Delave 90s",
+    slug: "jean-droit-delave-90s",
     shortDescription: descriptions.short,
     longDescription: descriptions.long,
     price: 459,
     category: sampleCategories[1],
     collection: sampleCollections[1],
     sizes: ["XS", "S", "M", "L"],
-    colors: ["Noir", "Champagne"],
+    colors: ["Bleu delave", "Indigo fatigue"],
     active: true,
     featured: true,
     isNew: true,
     bestSeller: false,
     popularity: 73,
-    images: [{ id: "img-4", url: "https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=1200&q=80", alt: "Robe Midi Satin", position: 0 }],
-    variants: [{ id: "var-5", size: "S", color: "Champagne", sku: "ROBE-S-CHAMPAGNE", stock: 7 }]
+    images: [{ id: "img-4", url: "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=1200&q=80", alt: "Jean droit delave 90s", position: 0 }],
+    variants: [{ id: "var-5", size: "M", color: "Bleu delave", sku: "JEAN-M-BLEU-DELAVE", stock: 1 }]
   },
   {
     id: "prod-sac",
-    name: "Sac Minimal Beige",
-    slug: "sac-minimal-beige",
+    name: "Sac Toile Recompose",
+    slug: "sac-toile-recompose",
     shortDescription: descriptions.short,
     longDescription: descriptions.long,
     price: 289,
@@ -129,13 +129,13 @@ export const sampleProducts: ProductCard[] = [
     category: sampleCategories[3],
     collection: sampleCollections[1],
     sizes: ["Unique"],
-    colors: ["Beige", "Noir"],
+    colors: ["Toile brute", "Cuivre"],
     active: true,
     featured: false,
     isNew: true,
     bestSeller: true,
     popularity: 91,
-    images: [{ id: "img-5", url: "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1200&q=80", alt: "Sac Minimal Beige", position: 0 }],
-    variants: [{ id: "var-6", size: "Unique", color: "Beige", sku: "SAC-UNIQUE-BEIGE", stock: 18 }]
+    images: [{ id: "img-5", url: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=1200&q=80", alt: "Sac toile recompose", position: 0 }],
+    variants: [{ id: "var-6", size: "Unique", color: "Toile brute", sku: "SAC-UNIQUE-TOILE", stock: 2 }]
   }
 ];

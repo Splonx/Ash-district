@@ -10,7 +10,7 @@ export default async function AdminCategoriesPage() {
   return (
     <AdminShell title="Gestion categories">
       <div className="grid gap-6 lg:grid-cols-[360px_1fr]">
-        <form action={createCategory} className="h-fit rounded-md bg-white p-5 shadow-soft">
+        <form action={createCategory} className="plan-panel h-fit p-5">
           <h2 className="font-display text-3xl font-semibold">Ajouter</h2>
           <div className="mt-5 grid gap-4">
             <label><span className="label mb-2 block">Nom</span><input className="input" name="name" required /></label>
@@ -18,7 +18,7 @@ export default async function AdminCategoriesPage() {
             <button className="btn-primary">Ajouter</button>
           </div>
         </form>
-        <div className="rounded-md bg-white p-5 shadow-soft">
+        <div className="plan-panel p-5">
           <h2 className="font-display text-3xl font-semibold">Categories</h2>
           <div className="mt-5 grid gap-3">
             {categories.map((category) => (

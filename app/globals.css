@@ -3,8 +3,8 @@
 @tailwind utilities;
 
 :root {
-  --font-inter: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-playfair: "Playfair Display", Georgia, serif;
+  --font-sans: "Space Grotesk", Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Fraunces", "Iowan Old Style", Georgia, serif;
 }
 
 * {
@@ -17,8 +17,12 @@ html {
 
 body {
   margin: 0;
-  background: #fbfaf7;
-  color: #111111;
+  background:
+    linear-gradient(#e0e8e2 1px, transparent 1px),
+    linear-gradient(90deg, #e0e8e2 1px, transparent 1px),
+    #f7f4ea;
+  background-size: 32px 32px;
+  color: #121614;
 }
 
 a {
@@ -31,7 +35,7 @@ img {
 }
 
 ::selection {
-  background: #d5b56e;
+  background: #d4e157;
   color: #111111;
 }
 
@@ -41,21 +45,29 @@ img {
 }
 
 .focus-ring {
-  @apply focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sand;
+  @apply focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-chartreuse;
 }
 
 .input {
-  @apply w-full rounded-md border border-black/10 bg-white px-3 py-2 text-sm text-ink outline-none transition focus:border-sand focus:ring-2 focus:ring-sand/20;
+  @apply w-full rounded-sm border border-ink/20 bg-paper px-3 py-2 text-sm text-ink outline-none transition focus:border-verdigris focus:ring-2 focus:ring-verdigris/20;
 }
 
 .label {
-  @apply text-xs font-semibold uppercase tracking-[0.12em] text-taupe;
+  @apply text-xs font-bold uppercase tracking-[0.16em] text-verdigris;
 }
 
 .btn-primary {
-  @apply inline-flex items-center justify-center gap-2 rounded-md bg-ink px-5 py-3 text-sm font-semibold text-white transition hover:bg-coal focus-ring disabled:cursor-not-allowed disabled:opacity-60;
+  @apply inline-flex items-center justify-center gap-2 rounded-sm bg-ink px-5 py-3 text-sm font-bold text-paper transition hover:bg-verdigris focus-ring disabled:cursor-not-allowed disabled:opacity-60;
 }
 
 .btn-secondary {
-  @apply inline-flex items-center justify-center gap-2 rounded-md border border-black/10 bg-white px-5 py-3 text-sm font-semibold text-ink transition hover:border-sand hover:bg-mist focus-ring;
+  @apply inline-flex items-center justify-center gap-2 rounded-sm border border-ink/20 bg-paper px-5 py-3 text-sm font-bold text-ink transition hover:border-oxide hover:bg-mist focus-ring;
+}
+
+.plan-panel {
+  @apply border border-ink/20 bg-paper shadow-line;
+}
+
+.cut-corner {
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%);
 }

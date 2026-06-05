@@ -25,11 +25,11 @@ export function AdminShell({ title, children }: { title: string; children: React
         </form>
       </div>
       <div className="grid gap-6 lg:grid-cols-[240px_1fr]">
-        <aside className="h-fit rounded-md bg-ink p-3 text-white">
+        <aside className="h-fit bg-ink p-3 text-paper shadow-line">
           <div className="mb-3 flex items-center gap-2 px-3 py-2 font-semibold"><BarChart3 size={18} /> Ash District Admin</div>
           <nav className="grid gap-1">
             {nav.map(([Icon, label, href]) => (
-              <Link key={String(href)} href={String(href)} className="flex items-center gap-3 rounded-md px-3 py-2 text-sm text-white/75 hover:bg-white/10 hover:text-white">
+              <Link key={String(href)} href={String(href)} className="flex items-center gap-3 rounded-sm px-3 py-2 text-sm text-paper/75 hover:bg-paper/10 hover:text-paper">
                 <Icon size={17} /> {String(label)}
               </Link>
             ))}

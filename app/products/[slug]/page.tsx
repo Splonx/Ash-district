@@ -47,10 +47,10 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   return (
     <div className="container py-10">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr]">
+      <div className="grid gap-10 lg:grid-cols-[1.08fr_0.92fr]">
         <div className="grid gap-4 sm:grid-cols-2">
           {product.images.map((image) => (
-            <div key={image.id} className="relative aspect-[4/5] overflow-hidden rounded-md bg-mist">
+            <div key={image.id} className="plan-panel relative aspect-[4/5] overflow-hidden bg-mist">
               <Image src={image.url} alt={image.alt} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
             </div>
           ))}
@@ -63,19 +63,21 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             {product.compareAtPrice && <span className="text-lg text-taupe line-through">{money(product.compareAtPrice, settings.currency)}</span>}
           </div>
           <p className="mt-5 leading-7 text-taupe">{product.longDescription}</p>
-          <div className="mt-5 rounded-md bg-mist p-4 text-sm">
-            <strong>Stock visible:</strong> {stock > 0 ? `${stock} pieces disponibles` : "Rupture de stock"}
+          <div className="mt-5 grid gap-3 sm:grid-cols-3">
+            <div className="plan-panel p-3 text-sm"><strong className="block">Etat</strong><span className="text-taupe">Controle atelier</span></div>
+            <div className="plan-panel p-3 text-sm"><strong className="block">Stock</strong><span className="text-taupe">{stock > 0 ? `${stock} piece${stock > 1 ? "s" : ""}` : "Rupture"}</span></div>
+            <div className="plan-panel p-3 text-sm"><strong className="block">Cycle</strong><span className="text-taupe">Seconde main</span></div>
           </div>
           <div className="mt-6">
             <AddToCart product={product} />
           </div>
-          <details className="mt-5 rounded-md border border-black/10 bg-white p-4">
+          <details className="plan-panel mt-5 p-4">
             <summary className="flex cursor-pointer items-center gap-2 font-semibold">
-              <Ruler size={18} /> Guide des tailles
+              <Ruler size={18} /> Mesures & tailles
             </summary>
             <div className="mt-4 grid grid-cols-4 gap-2 text-center text-sm">
               {["XS", "S", "M", "L"].map((size, index) => (
-                <div key={size} className="rounded-md bg-mist p-3">
+                <div key={size} className="bg-mist p-3">
                   <strong>{size}</strong>
                   <div className="mt-1 text-taupe">{84 + index * 6}-{90 + index * 6} cm</div>
                 </div>
@@ -86,8 +88,8 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       </div>
       <section className="mt-20">
         <div className="mb-8">
-          <p className="label">Selection</p>
-          <h2 className="mt-2 font-display text-4xl font-semibold">Produits similaires</h2>
+          <p className="label">Meme rayon</p>
+          <h2 className="mt-2 font-display text-4xl font-semibold">Pieces proches</h2>
         </div>
         <ProductGrid products={related} currency={settings.currency} />
       </section>

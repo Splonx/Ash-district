@@ -29,8 +29,8 @@ export function CheckoutForm({ settings }: { settings: StoreView }) {
   if (state?.success) {
     return (
       <div className="container py-16">
-        <div className="mx-auto max-w-xl rounded-md bg-white p-8 text-center shadow-soft">
-          <CheckCircle2 className="mx-auto text-sand" size={46} />
+        <div className="plan-panel mx-auto max-w-xl p-8 text-center">
+          <CheckCircle2 className="mx-auto text-verdigris" size={46} />
           <h1 className="mt-4 font-display text-4xl font-semibold">Commande confirmee</h1>
           <p className="mt-3 text-taupe">Votre numero de commande est:</p>
           <div className="mt-4 rounded-md bg-mist p-4 text-2xl font-bold">{state.success}</div>
@@ -42,7 +42,7 @@ export function CheckoutForm({ settings }: { settings: StoreView }) {
 
   return (
     <div className="container grid gap-8 py-10 lg:grid-cols-[1fr_360px]">
-      <form action={action} className="rounded-md bg-white p-6 shadow-soft">
+      <form action={action} className="plan-panel p-6">
         <input type="hidden" name="lines" value={JSON.stringify(lines)} />
         <p className="label">Checkout</p>
         <h1 className="mt-2 font-display text-5xl font-semibold">Finaliser la commande</h1>
@@ -69,18 +69,18 @@ export function CheckoutForm({ settings }: { settings: StoreView }) {
           Confirmer la commande
         </button>
       </form>
-      <aside className="h-fit rounded-md bg-ink p-6 text-white">
+      <aside className="h-fit bg-ink p-6 text-paper shadow-line">
         <h2 className="font-display text-3xl font-semibold">Resume</h2>
         <div className="mt-6 grid gap-3">
           {lines.map((line) => (
             <div key={`${line.productId}-${line.size}-${line.color}`} className="flex justify-between gap-3 text-sm">
-              <span className="text-white/70">{line.quantity}x {line.name}</span>
+              <span className="text-paper/70">{line.quantity}x {line.name}</span>
               <strong>{money(line.price * line.quantity, settings.currency)}</strong>
             </div>
           ))}
-          {!lines.length && <p className="text-sm text-white/70">Votre panier est vide.</p>}
-          <div className="border-t border-white/15 pt-3 text-sm">
-            <div className="flex justify-between"><span className="text-white/70">Livraison</span><strong>{shipping === 0 ? "Offerte" : money(shipping, settings.currency)}</strong></div>
+          {!lines.length && <p className="text-sm text-paper/70">Votre panier est vide.</p>}
+          <div className="border-t border-paper/15 pt-3 text-sm">
+            <div className="flex justify-between"><span className="text-paper/70">Livraison</span><strong>{shipping === 0 ? "Offerte" : money(shipping, settings.currency)}</strong></div>
             <div className="mt-3 flex justify-between text-lg"><span>Total</span><strong>{money(total, settings.currency)}</strong></div>
           </div>
         </div>

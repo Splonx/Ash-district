@@ -9,7 +9,7 @@ import type { CategoryView, CollectionView } from "@/lib/types";
 export function ProductForm({ categories, collections }: { categories: CategoryView[]; collections: CollectionView[] }) {
   const [state, action, pending] = useActionState(createProduct, null);
   return (
-    <form action={action} className="grid gap-4 rounded-md bg-white p-5 shadow-soft">
+    <form action={action} className="plan-panel grid gap-4 p-5">
       <div>
         <h2 className="font-display text-3xl font-semibold">Ajouter un produit</h2>
         <p className="mt-1 text-sm text-taupe">Images multiples via URLs, separees par une virgule ou une ligne.</p>
@@ -23,7 +23,7 @@ export function ProductForm({ categories, collections }: { categories: CategoryV
         <label><span className="label mb-2 block">Categorie</span><select className="input" name="categoryId" required>{categories.map((category) => <option key={category.id} value={category.id}>{category.name}</option>)}</select></label>
         <label><span className="label mb-2 block">Collection</span><select className="input" name="collectionId"><option value="">Aucune</option>{collections.map((collection) => <option key={collection.id} value={collection.id}>{collection.name}</option>)}</select></label>
         <label><span className="label mb-2 block">Tailles</span><input className="input" name="sizes" defaultValue="S, M, L" required /></label>
-        <label><span className="label mb-2 block">Couleurs</span><input className="input" name="colors" defaultValue="Noir, Beige" required /></label>
+        <label><span className="label mb-2 block">Couleurs</span><input className="input" name="colors" defaultValue="Graphite, Bleu delave" required /></label>
         <label><span className="label mb-2 block">Stock par variante</span><input className="input" name="stock" type="number" defaultValue={10} min={0} required /></label>
         <label className="md:col-span-2"><span className="label mb-2 block">Description courte</span><input className="input" name="shortDescription" required /></label>
         <label className="md:col-span-2"><span className="label mb-2 block">Description longue</span><textarea className="input min-h-28" name="longDescription" required /></label>

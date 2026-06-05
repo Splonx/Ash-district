@@ -11,7 +11,7 @@ export default async function AdminOrdersPage() {
   const [orders, settings] = await Promise.all([getOrders(), getStoreSettings()]);
   return (
     <AdminShell title="Gestion commandes">
-      <div className="rounded-md bg-white p-5 shadow-soft">
+      <div className="plan-panel p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="font-display text-3xl font-semibold">Commandes</h2>
           <a href="/api/admin/orders.csv" className="btn-secondary">Export CSV</a>

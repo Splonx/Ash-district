@@ -47,7 +47,7 @@ Le seed cree un admin avec `ADMIN_EMAIL` et `ADMIN_PASSWORD`. Changez ces valeur
 
 ## Fonctionnel
 
-- Accueil premium avec hero, collections, nouveautes, meilleures ventes et avantages.
+- Accueil editorial avec hero seconde main, collections curatées, nouveautes, meilleures ventes et avantages.
 - Catalogue avec recherche, filtres categorie/taille/couleur/prix et tri.
 - Page produit avec galerie, stock, tailles, couleurs, guide des tailles, ajout panier et produits similaires.
 - Panier local responsive avec quantites, suppression, frais livraison et total.

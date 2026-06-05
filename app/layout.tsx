@@ -7,13 +7,13 @@ import { getCategories, getStoreSettings } from "@/lib/data";
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
   title: {
-    default: "Ash District - Vetements tendance et premium",
+    default: "Ash District - Vetements reutilises et pieces archive",
     template: "%s | Ash District"
   },
-  description: "Boutique de vetements en ligne moderne, accessible et tendance.",
+  description: "Boutique de vetements reutilises, pieces archive, denim seconde main et trouvailles upcyclees.",
   openGraph: {
     title: "Ash District",
-    description: "Mode urbaine chic, pieces premium et prix accessibles.",
+    description: "Vetements reutilises, archives streetwear et pieces uniques remises en circulation.",
     siteName: "Ash District",
     type: "website"
   }

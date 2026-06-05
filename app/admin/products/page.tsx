@@ -13,7 +13,7 @@ export default async function AdminProductsPage() {
     <AdminShell title="Gestion produits">
       <div className="grid gap-6">
         <ProductForm categories={categories} collections={collections} />
-        <div className="rounded-md bg-white p-5 shadow-soft">
+        <div className="plan-panel p-5">
           <h2 className="font-display text-3xl font-semibold">Produits</h2>
           <div className="mt-5 overflow-x-auto">
             <table className="w-full min-w-[760px] text-left text-sm">

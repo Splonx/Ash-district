@@ -14,7 +14,7 @@ export default async function AdminDashboardPage() {
         <Stat label="Commandes du jour" value={String(stats.todayOrders)} />
         <Stat label="Ruptures faibles" value={String(stats.lowStock)} />
       </div>
-      <div className="mt-6 rounded-md bg-white p-6 shadow-soft">
+      <div className="plan-panel mt-6 p-6">
         <h2 className="font-display text-3xl font-semibold">Top produits vendus</h2>
         <div className="mt-4 grid gap-3">
           {stats.topProducts.length ? stats.topProducts.map((item) => (
@@ -30,7 +30,7 @@ export default async function AdminDashboardPage() {
 
 function Stat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-md bg-white p-5 shadow-soft">
+    <div className="plan-panel p-5">
       <p className="label">{label}</p>
       <div className="mt-3 text-3xl font-bold">{value}</div>
     </div>

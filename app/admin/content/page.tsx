@@ -10,7 +10,7 @@ export default async function AdminContentPage() {
     <AdminShell title="Gestion contenu site">
       <div className="grid gap-6">
         <SettingsForm settings={settings} contentOnly />
-        <div className="rounded-md bg-white p-5 shadow-soft">
+        <div className="plan-panel p-5">
           <h2 className="font-display text-3xl font-semibold">Sections accueil</h2>
           <p className="mt-2 text-sm text-taupe">Les sections Collections, Nouveautes, Meilleures ventes et Avantages sont alimentees automatiquement par les produits marques dans l'admin.</p>
         </div>

@@ -5,7 +5,7 @@ import { getCategories, getProducts, getStoreSettings } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Catalogue",
-  description: "Catalogue Ash District avec filtres par categorie, taille, couleur, prix et nouveaute."
+  description: "Catalogue Ash District de vetements reutilises, archives streetwear et pieces seconde main."
 };
 
 export default async function ProductsPage({
@@ -31,10 +31,16 @@ export default async function ProductsPage({
 
   return (
     <div className="container py-10">
-      <div className="mb-8 max-w-2xl">
-        <p className="label">Catalogue</p>
-        <h1 className="mt-2 font-display text-5xl font-semibold">Toutes les pieces</h1>
-        <p className="mt-4 text-taupe">Recherchez, filtrez et triez les produits Ash District.</p>
+      <div className="mb-8 grid gap-4 md:grid-cols-[1fr_360px] md:items-end">
+        <div>
+          <p className="label">Inventaire vivant</p>
+          <h1 className="mt-2 font-display text-5xl font-semibold md:text-6xl">Pieces reutilisees en rayon</h1>
+          <p className="mt-4 max-w-2xl text-taupe">Filtrez par famille, taille, couleur et prix. Les stocks sont courts: beaucoup de pieces sont des exemplaires uniques.</p>
+        </div>
+        <div className="plan-panel p-4 text-sm text-taupe">
+          <strong className="block text-ink">Note d'atelier</strong>
+          Les pieces sont inspectees avant publication. Les petites traces d'usage sont documentees comme une partie de leur histoire.
+        </div>
       </div>
       <CatalogFilters categories={categories} searchParams={params} />
       <div className="mt-10">

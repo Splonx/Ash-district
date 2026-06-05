@@ -4,12 +4,12 @@ import bcrypt from "bcryptjs";
 const prisma = new PrismaClient();
 
 const productImages = [
-  "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1200&q=80",
-  "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1200&q=80",
-  "https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=1200&q=80",
-  "https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=1200&q=80",
-  "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1200&q=80",
-  "https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=1200&q=80"
+  "https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?auto=format&fit=crop&w=1200&q=80",
+  "https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=1200&q=80",
+  "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=1200&q=80",
+  "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=1200&q=80",
+  "https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=1200&q=80",
+  "https://images.unsplash.com/photo-1523381294911-8d3cead13475?auto=format&fit=crop&w=1200&q=80"
 ];
 
 async function main() {
@@ -27,11 +27,11 @@ async function main() {
 
   const categories = await Promise.all(
     [
-      ["Homme", "homme"],
-      ["Femme", "femme"],
-      ["Enfant", "enfant"],
-      ["Accessoires", "accessoires"],
-      ["Promotions", "promotions"]
+      ["Archives", "archives"],
+      ["Denim reutilise", "denim-reutilise"],
+      ["Vestes recuperees", "vestes-recuperees"],
+      ["Accessoires trouves", "accessoires-trouves"],
+      ["Upcycle", "upcycle"]
     ].map(([name, slug]) =>
       prisma.category.upsert({
         where: { slug },
@@ -43,34 +43,34 @@ async function main() {
 
   const collections = await Promise.all(
     [
-      ["Urban Essentials", "urban-essentials", productImages[0]],
-      ["Weekend Chic", "weekend-chic", productImages[1]],
-      ["Soft Tailoring", "soft-tailoring", productImages[2]]
+      ["Found Objects", "found-objects", productImages[1]],
+      ["Rebuilt Denim", "rebuilt-denim", productImages[2]],
+      ["Night Market", "night-market", productImages[4]]
     ].map(([name, slug, imageUrl]) =>
       prisma.collection.upsert({
         where: { slug },
         update: {},
-        create: { name, slug, imageUrl, description: "Pieces faciles, coupe premium, details soignes." }
+        create: { name, slug, imageUrl, description: "Pieces reutilisees, controlees et selectionnees pour leur caractere." }
       })
     )
   );
 
   const products = [
     {
-      name: "Veste Oversize Noir",
-      slug: "veste-oversize-noir",
+      name: "Blouson Worker Repris",
+      slug: "blouson-worker-repris",
       price: 549,
       compareAtPrice: 699,
-      category: categories[1],
+      category: categories[2],
       collection: collections[0],
-      image: productImages[0],
+      image: productImages[4],
       featured: true,
       isNew: true,
       bestSeller: true
     },
     {
-      name: "Chemise Creme Premium",
-      slug: "chemise-creme-premium",
+      name: "Chemise Popeline Archive",
+      slug: "chemise-popeline-archive",
       price: 329,
       compareAtPrice: null,
       category: categories[0],
@@ -81,8 +81,8 @@ async function main() {
       bestSeller: true
     },
     {
-      name: "Robe Midi Satin",
-      slug: "robe-midi-satin",
+      name: "Jean Droit Delave 90s",
+      slug: "jean-droit-delave-90s",
       price: 459,
       compareAtPrice: null,
       category: categories[1],
@@ -93,13 +93,13 @@ async function main() {
       bestSeller: false
     },
     {
-      name: "Sac Minimal Beige",
-      slug: "sac-minimal-beige",
+      name: "Sac Toile Recompose",
+      slug: "sac-toile-recompose",
       price: 289,
       compareAtPrice: 359,
       category: categories[3],
       collection: collections[1],
-      image: productImages[4],
+      image: productImages[3],
       featured: false,
       isNew: true,
       bestSeller: true
@@ -113,15 +113,15 @@ async function main() {
       create: {
         name: item.name,
         slug: item.slug,
-        shortDescription: "Une piece tendance, confortable et facile a styliser.",
+        shortDescription: "Piece reutilisee, controlee et selectionnee pour son caractere.",
         longDescription:
-          "Coupe moderne, finitions propres et matieres selectionnees pour un rendu premium au quotidien. Pense pour composer des looks urbains, chics et accessibles.",
+          "Vetement de seconde main inspecte, nettoye et photographie avec transparence. Les marques du temps font partie de la piece: elles donnent de la texture, evitent le gaspillage et rendent chaque exemplaire moins interchangeable.",
         price: item.price,
         compareAtPrice: item.compareAtPrice,
         categoryId: item.category.id,
         collectionId: item.collection.id,
         sizes: ["XS", "S", "M", "L", "XL"],
-        colors: ["Noir", "Creme", "Beige"],
+        colors: ["Graphite", "Bleu delave", "Toile brute"],
         featured: item.featured,
         isNew: item.isNew,
         bestSeller: item.bestSeller,
@@ -134,11 +134,11 @@ async function main() {
         },
         variants: {
           create: ["S", "M", "L"].flatMap((size) =>
-            ["Noir", "Beige"].map((color) => ({
+            ["Graphite", "Bleu delave"].map((color) => ({
               size,
               color,
               sku: `${item.slug}-${size}-${color}`.toUpperCase().replaceAll(" ", "-"),
-              stock: size === "L" ? 4 : 12
+              stock: size === "L" ? 1 : 2
             }))
           )
         }
@@ -154,7 +154,9 @@ async function main() {
       instagram: "https://instagram.com/ashdistrict",
       tiktok: "https://tiktok.com/@ashdistrict",
       facebook: "https://facebook.com/ashdistrict",
-      heroTitle: "Ash District"
+      heroTitle: "Ash District",
+      heroSubtitle: "Pieces reutilisees, archives streetwear et trouvailles soigneusement inspectees. Chaque vetement a deja une histoire, maintenant il attend la votre.",
+      heroImageUrl: productImages[0]
     },
     create: {
       id: "default",
@@ -170,16 +172,16 @@ async function main() {
       deliveredCities: ["Casablanca", "Rabat", "Marrakech", "Tanger", "Fes"],
       onlinePaymentEnabled: false,
       heroTitle: "Ash District",
-      heroSubtitle: "Le vestiaire urbain chic: pieces premium, prix accessibles, livraison rapide.",
-      heroImageUrl: productImages[3]
+      heroSubtitle: "Pieces reutilisees, archives streetwear et trouvailles soigneusement inspectees. Chaque vetement a deja une histoire, maintenant il attend la votre.",
+      heroImageUrl: productImages[0]
     }
   });
 
   await Promise.all(
     [
-      ["collections", "Collections a la une", "Des silhouettes pretes pour la ville.", 1],
-      ["new", "Nouveautes", "Les dernieres pieces ajoutees.", 2],
-      ["best", "Meilleures ventes", "Les favoris des clients.", 3]
+      ["collections", "Plans de selection", "Des lots curates comme des fragments de ville.", 1],
+      ["new", "Pieces fraichement trouvees", "Nouveaux arrivages, quantites tres limitees.", 2],
+      ["best", "Objets les plus convoites", "Les pieces qui partent vite.", 3]
     ].map(([key, title, subtitle, position]) =>
       prisma.homepageSection.upsert({
         where: { key: String(key) },

@@ -36,23 +36,24 @@ export function Header({ settings, categories }: { settings: StoreView; categori
   );
 
   return (
-    <header className="sticky top-0 z-40 border-b border-black/10 bg-[#fbfaf7]/90 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-ink/20 bg-paper/92 backdrop-blur">
       <div className="container flex h-16 items-center justify-between gap-4">
         <button className="btn-secondary !px-3 !py-2 md:hidden" onClick={() => setOpen(true)} aria-label="Ouvrir le menu">
           <Menu size={18} />
         </button>
         <Link href="/" className="font-display text-2xl font-semibold text-ink">
           {settings.storeName}
+          <span className="ml-3 hidden align-middle text-[10px] font-sans font-bold uppercase tracking-[0.2em] text-verdigris md:inline">Second hand district</span>
         </Link>
-        <nav className="hidden items-center gap-6 text-sm font-medium text-coal md:flex">{nav}</nav>
+        <nav className="hidden items-center gap-6 text-sm font-bold text-coal md:flex">{nav}</nav>
         <div className="flex items-center gap-2">
           <Link href="/products" className="btn-secondary !px-3 !py-2" aria-label="Recherche produits">
             <Search size={18} />
           </Link>
-          <Link href="/cart" className="relative inline-flex h-10 w-10 items-center justify-center rounded-md bg-ink text-white">
+          <Link href="/cart" className="relative inline-flex h-10 w-10 items-center justify-center rounded-sm bg-ink text-paper">
             <ShoppingBag size={18} />
             {count > 0 && (
-              <span className="absolute -right-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full bg-sand px-1 text-xs font-bold text-ink">
+              <span className="absolute -right-1 -top-1 grid h-5 min-w-5 place-items-center bg-chartreuse px-1 text-xs font-bold text-ink">
                 {count}
               </span>
             )}
@@ -60,8 +61,8 @@ export function Header({ settings, categories }: { settings: StoreView; categori
         </div>
       </div>
       {open && (
-        <div className="fixed inset-0 z-50 bg-ink/30 md:hidden">
-          <div className="h-full w-[84%] max-w-sm bg-white p-5 shadow-soft">
+        <div className="fixed inset-0 z-50 bg-ink/40 md:hidden">
+          <div className="h-full w-[84%] max-w-sm bg-paper p-5 shadow-soft">
             <div className="mb-8 flex items-center justify-between">
               <span className="font-display text-2xl font-semibold">{settings.storeName}</span>
               <button className="btn-secondary !px-3 !py-2" onClick={() => setOpen(false)} aria-label="Fermer le menu">

@@ -9,8 +9,8 @@ export default function AdminLoginPage() {
 
   return (
     <div className="container grid min-h-[70vh] place-items-center py-12">
-      <form action={action} className="w-full max-w-md rounded-md bg-white p-8 shadow-soft">
-        <div className="grid h-12 w-12 place-items-center rounded-md bg-ink text-white"><Lock size={22} /></div>
+      <form action={action} className="plan-panel w-full max-w-md p-8">
+        <div className="grid h-12 w-12 place-items-center bg-ink text-paper"><Lock size={22} /></div>
         <h1 className="mt-5 font-display text-4xl font-semibold">Admin Ash District</h1>
         <p className="mt-2 text-sm text-taupe">Connexion securisee au back office.</p>
         {state?.error && <div className="mt-5 rounded-md bg-red-50 p-3 text-sm text-red-700">{state.error}</div>}

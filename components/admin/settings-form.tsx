@@ -3,7 +3,7 @@ import type { StoreView } from "@/lib/types";
 
 export function SettingsForm({ settings, contentOnly = false }: { settings: StoreView; contentOnly?: boolean }) {
   return (
-    <form action={updateSettings} className="grid gap-5 rounded-md bg-white p-5 shadow-soft">
+    <form action={updateSettings} className="plan-panel grid gap-5 p-5">
       <div>
         <h2 className="font-display text-3xl font-semibold">{contentOnly ? "Contenu accueil" : "Parametres boutique"}</h2>
         <p className="mt-1 text-sm text-taupe">Les modifications sont appliquees au site apres validation.</p>
